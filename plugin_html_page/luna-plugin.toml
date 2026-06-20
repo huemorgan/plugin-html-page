@@ -1,0 +1,40 @@
+name = "plugin-html-page"
+version = "0.1.0"
+description = "Publish HTML/markdown to html.page and get a shareable link — for sharing reports, docs, and long output outside the chat."
+entry = "plugin_html_page"
+sdk_version = "0"
+license = "MIT"
+tags = ["share", "html", "docs", "report", "publish"]
+readme = """
+# plugin-html-page
+
+Turns anything the agent writes into a shareable web page via
+[html.page](https://html.page). Send HTML (or a hand-curated markdown twin), get
+back a link humans can open (`/:id`) and agents can read (`/:id.md`).
+
+## When the agent uses it
+- The user wants to **share** something with other people (a report, a doc, a summary).
+- The output is **long or richly formatted** and is better read on its own page than in chat.
+- The user asks to "send me a link", "make this shareable", or "let me read this properly".
+
+## Tool
+- `publish_page(html, title=None, markdown=None)` ->
+  `{"url", "markdown_url", "expires_at"}`
+
+Bare HTML / fragments are auto-wrapped in a clean, styled document. Pass an
+optional `markdown` field to override the auto-derived markdown twin.
+
+No API key required — html.page's publish endpoint is public. Built against
+`luna_sdk` v0 — no `import luna.*`.
+
+Source: https://github.com/huemorgan/plugin-html-page
+"""
+
+[requires]
+tools = 1
+
+[[tools]]
+name = "publish_page"
+description = "Publish HTML/markdown to html.page and return a shareable link."
+policy = "ask"
+risk_level = "medium"
