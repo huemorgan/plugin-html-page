@@ -69,9 +69,10 @@ _PUBLISH_PAGE_DEF = ToolDef(
 class HtmlPagePlugin(LunaPlugin):
     manifest = PluginManifest(
         name="plugin-html-page",
+        shown_name="HTML Page",
         icon="file-code",
         image="assets/icon.png",
-        version="0.1.1",
+        version="0.1.2",
         description=(
             "Publish HTML/markdown to html.page and get a shareable link — for "
             "sharing reports, docs, and long output outside the chat."
